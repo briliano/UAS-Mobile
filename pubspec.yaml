@@ -1,0 +1,39 @@
+name: taubat_app1
+description: "Aplikasi Taubat — Proyek UTS Mobile Programming."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  intl: ^0.18.1
+  shared_preferences: ^2.2.2
+  # ✅ Untuk Jadwal Sholat REAL TIME dengan API
+  geolocator: ^12.0.0
+  geocoding: ^3.0.0
+  http: ^1.2.1  # ✅ Wajib untuk Aladhan API
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/logo.png
+
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins-Medium.ttf
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700

@@ -1,0 +1,140 @@
+import 'package:flutter/material.dart';
+import 'taubat_data.dart';
+import '../widgets/topbar.dart';
+
+class TaubatDetail extends StatefulWidget {
+  final String taubatId;
+  const TaubatDetail({super.key, required this.taubatId});
+
+  @override
+  State<TaubatDetail> createState() => _TaubatDetailState();
+}
+
+class _TaubatDetailState extends State<TaubatDetail> {
+  Map<String, dynamic> taubatData = {};
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    loadTaubatData();
+  }
+
+  void loadTaubatData() {
+    final selectedTaubat = TaubatData.taubatList
+        .firstWhere((item) => item['id'] == widget.taubatId);
+    
+    setState(() {
+      taubatData = selectedTaubat;
+      isLoading = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: const TopBar(showBack: true),
+      backgroundColor: const Color(0xFFF7FAF8),
+      body: isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Kotak 1: Title + Subtitle
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF2AB3A9), Color(0xFF66D2C5)],
+                      ),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          taubatData['title'] ?? 'Loading...',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          textDirection: TextDirection.rtl,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          taubatData['subtitle'] ?? '',
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 16,
+                          ),
+                          textDirection: TextDirection.rtl,
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  // Kotak 2: Konten Steps (tanpa nomor tambahan)
+                  if (taubatData['content']?['steps'] != null) ...[
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withAlpha(10),
+                            blurRadius: 8,
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Langkah-langkah:',
+                            style: TextStyle(
+                              fontSize: 18, 
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF2AB3A9),
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          ...taubatData['content']['steps'].map<Widget>((step) => 
+                            Container(
+                              margin: const EdgeInsets.only(bottom: 12),
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF7FAF8),
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: Colors.grey.shade200,
+                                  width: 1,
+                                ),
+                              ),
+                              child: Text(
+                                step,
+                                textDirection: TextDirection.rtl,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  height: 1.5,
+                                ),
+                              ),
+                            )
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+    );
+  }
+}
